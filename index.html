@@ -1,0 +1,456 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f5f7ff;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --border: #e2e6f3;
+    --border2: #c9d0eb;
+    --accent: #5b50e8;
+    --accent-light: #eeedfe;
+    --accent2: #0f9e75;
+    --accent2-light: #e1f5ee;
+    --accent3: #b97200;
+    --accent3-light: #faeeda;
+    --red: #c0392b;
+    --red-light: #fdf2f2;
+    --text: #1a1d35;
+    --muted: #6b71a0;
+    --hint: #9ba3c8;
+    --font: 'Nunito', sans-serif;
+    --mono: 'Fira Code', monospace;
+  }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); }
+  #app { min-height: 600px; }
+  .screen { display: none; padding: 2rem 1.5rem; animation: fadeIn 0.35s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  .hero { text-align: center; padding: 2rem 1rem 1.8rem; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid #afa9ec;
+    font-size: 12px;
+    font-family: var(--mono);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+    color: var(--accent);
+  }
+  .hero p { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 440px; margin: 0 auto 2rem; }
+
+  .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 2rem; }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .info-card .ic-icon { font-size: 22px; margin-bottom: 6px; }
+  .info-card .ic-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .info-card .ic-label { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+  .btn-start {
+    display: block; width: 100%; max-width: 320px; margin: 0 auto;
+    padding: 14px 24px; background: var(--accent); color: #fff;
+    border: none; border-radius: 14px; font-size: 15px; font-weight: 700;
+    font-family: var(--font); cursor: pointer; transition: all 0.18s;
+  }
+  .btn-start:hover { background: #4a40d4; }
+  .btn-start:active { transform: scale(0.98); }
+
+  .name-wrap { max-width: 400px; margin: 0 auto; text-align: center; padding: 2rem 0; }
+  .name-wrap h2 { font-size: 22px; font-weight: 800; margin-bottom: 0.5rem; color: var(--text); }
+  .name-wrap p { color: var(--muted); font-size: 14px; margin-bottom: 2rem; }
+  .name-input {
+    width: 100%; padding: 13px 18px;
+    background: var(--card); border: 1.5px solid var(--border2);
+    border-radius: 12px; color: var(--text);
+    font-size: 16px; font-family: var(--font); outline: none;
+    transition: border-color 0.2s; margin-bottom: 1.2rem;
+  }
+  .name-input:focus { border-color: var(--accent); }
+  .name-input::placeholder { color: var(--hint); }
+
+  .quiz-header { margin-bottom: 1.2rem; }
+  .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .q-label { font-size: 12px; font-family: var(--mono); color: var(--accent); letter-spacing: 0.05em; font-weight: 600; }
+  .q-counter { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+  .progress-bar { height: 6px; background: var(--border); border-radius: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 6px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+
+  .category-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 14px; border-radius: 20px;
+    font-size: 12px; font-family: var(--mono); font-weight: 600;
+    letter-spacing: 0.03em; margin-bottom: 1rem;
+  }
+  .cat-logic { background: var(--accent-light); color: #3c3489; border: 1px solid #afa9ec; }
+  .cat-algo { background: var(--accent2-light); color: #0f6e56; border: 1px solid #5dcaa5; }
+  .cat-python { background: var(--accent3-light); color: #633806; border: 1px solid #ef9f27; }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .question-text { font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--text); }
+  .code-block {
+    background: #f0f2ff;
+    border: 1px solid #d4d0f7;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #3c3489;
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.2rem; }
+  .option {
+    padding: 12px 16px; background: var(--card);
+    border: 1.5px solid var(--border); border-radius: 12px;
+    cursor: pointer; font-size: 14px; font-family: var(--font); font-weight: 600;
+    color: var(--text); text-align: left; transition: all 0.15s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .option-letter {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--bg); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-family: var(--mono); font-weight: 700;
+    color: var(--muted); flex-shrink: 0; transition: all 0.15s;
+    border: 1px solid var(--border);
+  }
+  .option:hover { border-color: var(--accent); background: var(--accent-light); }
+  .option:hover .option-letter { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .option.selected { border-color: var(--accent); background: var(--accent-light); }
+  .option.selected .option-letter { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .option.correct { border-color: #0f9e75; background: var(--accent2-light); }
+  .option.correct .option-letter { background: #0f9e75; color: #fff; border-color: #0f9e75; }
+  .option.wrong { border-color: #e24b4a; background: #fdf2f2; }
+  .option.wrong .option-letter { background: #e24b4a; color: #fff; border-color: #e24b4a; }
+  .option.disabled { cursor: default; }
+
+  .feedback-box {
+    border-radius: 10px; padding: 12px 14px;
+    font-size: 13px; font-weight: 600; line-height: 1.6;
+    margin-bottom: 1rem; display: none;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.correct-fb { background: var(--accent2-light); border: 1px solid #5dcaa5; color: #085041; }
+  .feedback-box.wrong-fb { background: #fdf2f2; border: 1px solid #f09595; color: #791f1f; }
+
+  .btn-next {
+    width: 100%; padding: 13px; background: var(--accent);
+    border: none; border-radius: 12px; color: #fff;
+    font-size: 15px; font-weight: 700; font-family: var(--font);
+    cursor: pointer; transition: all 0.18s; display: none;
+  }
+  .btn-next.show { display: block; }
+  .btn-next:hover { background: #4a40d4; }
+  .btn-next:active { transform: scale(0.98); }
+
+  .result-wrap { text-align: center; padding: 1rem 0; }
+  .score-ring-wrap { position: relative; width: 140px; height: 140px; margin: 0 auto 1.5rem; }
+  .score-ring-wrap svg { transform: rotate(-90deg); }
+  .score-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+  .score-num { font-size: 28px; font-weight: 800; color: var(--text); line-height: 1; }
+  .score-sub { font-size: 11px; color: var(--muted); font-family: var(--mono); font-weight: 600; }
+  .result-title { font-size: 22px; font-weight: 800; margin-bottom: 0.5rem; color: var(--text); }
+  .result-desc { color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.7; margin: 0 auto 1.5rem; max-width: 400px; }
+
+  .level-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 20px; border-radius: 24px;
+    font-size: 14px; font-weight: 700; margin-bottom: 2rem;
+  }
+  .level-beginner { background: #fdf2f2; color: #791f1f; border: 1px solid #f09595; }
+  .level-medium { background: var(--accent3-light); color: #412402; border: 1px solid #ef9f27; }
+  .level-advanced { background: var(--accent2-light); color: #04342c; border: 1px solid #5dcaa5; }
+  .level-expert { background: var(--accent-light); color: #26215c; border: 1px solid #afa9ec; }
+
+  .breakdown { margin-bottom: 1.8rem; }
+  .breakdown-title { font-size: 12px; color: var(--muted); margin-bottom: 0.8rem; font-family: var(--mono); letter-spacing: 0.04em; font-weight: 600; }
+  .breakdown-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .bk-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 10px; text-align: center;
+  }
+  .bk-score { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .bk-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+  .path-section { margin-bottom: 1.5rem; text-align: left; }
+  .path-title { font-size: 12px; color: var(--muted); font-family: var(--mono); margin-bottom: 0.8rem; letter-spacing: 0.04em; font-weight: 600; }
+  .path-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 12px;
+    margin-bottom: 8px; text-align: left;
+  }
+  .path-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 17px;
+  }
+  .path-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; color: var(--text); }
+  .path-desc { font-size: 12px; color: var(--muted); line-height: 1.5; font-weight: 600; }
+
+  .btn-restart {
+    padding: 12px 32px; background: var(--bg);
+    border: 1.5px solid var(--border2); border-radius: 12px;
+    color: var(--accent); font-size: 14px; font-weight: 700;
+    font-family: var(--font); cursor: pointer; transition: all 0.18s;
+  }
+  .btn-restart:hover { border-color: var(--accent); background: var(--accent-light); }
+
+  .timer-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; font-family: var(--mono); color: var(--muted); font-weight: 600; }
+  .timer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); animation: pulse 1s ease infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+</style>
+
+<div id="app">
+  <div id="screen-welcome" class="screen active">
+    <div class="hero">
+      <div class="hero-badge">🎓 Диагностикалық тест · 7-сынып</div>
+      <h1>Информатика<br>деңгейін анықта</h1>
+      <p>Логикалық ойлау, алгоритмдер және Python бойынша 12 сұрақ. Нәтиже бойынша саған арнайы оқу жолы ұсынылады.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><div class="ic-icon">🧩</div><div class="ic-num">12</div><div class="ic-label">Сұрақ</div></div>
+      <div class="info-card"><div class="ic-icon">⏱</div><div class="ic-num">~8</div><div class="ic-label">Минут</div></div>
+      <div class="info-card"><div class="ic-icon">🏆</div><div class="ic-num">4</div><div class="ic-label">Деңгей</div></div>
+    </div>
+    <button class="btn-start" onclick="showNameScreen()">Бастау →</button>
+  </div>
+
+  <div id="screen-name" class="screen">
+    <div class="name-wrap">
+      <h2>Кімсің сен?</h2>
+      <p>Атыңды жаз, диагностика жеке болады</p>
+      <input class="name-input" id="nameInput" type="text" placeholder="Мысалы: Алибек" maxlength="30" />
+      <button class="btn-start" onclick="startQuiz()">Тестті бастау →</button>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <div class="quiz-top">
+        <span class="q-label" id="catLabel">ЛОГИКА</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="timer-wrap"><div class="timer-dot"></div><span id="timerDisplay">00:00</span></div>
+          <span class="q-counter" id="qCounter">1 / 12</span>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:8%"></div></div>
+    </div>
+    <div class="category-badge cat-logic" id="categoryBadge">🧠 Логикалық ойлау</div>
+    <div class="question-card">
+      <div class="question-text" id="questionText"></div>
+      <div class="code-block" id="codeBlock" style="display:none;"></div>
+    </div>
+    <div class="options" id="optionsContainer"></div>
+    <div class="feedback-box" id="feedbackBox"></div>
+    <button class="btn-next" id="btnNext" onclick="nextQuestion()">Келесі сұрақ →</button>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="result-wrap">
+      <div class="score-ring-wrap">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="58" fill="none" stroke="#e2e6f3" stroke-width="10"/>
+          <circle cx="70" cy="70" r="58" fill="none" stroke="#5b50e8" stroke-width="10" stroke-linecap="round" id="scoreArc" stroke-dasharray="0 364"/>
+        </svg>
+        <div class="score-label">
+          <div class="score-num" id="scoreNum">0%</div>
+          <div class="score-sub">НӘТИЖЕ</div>
+        </div>
+      </div>
+      <h2 class="result-title" id="resultTitle">Тест аяқталды!</h2>
+      <p class="result-desc" id="resultDesc"></p>
+      <div class="level-badge" id="levelBadge"></div>
+      <div class="breakdown">
+        <div class="breakdown-title">БӨЛІМДЕР БОЙЫНША</div>
+        <div class="breakdown-grid">
+          <div class="bk-card"><div class="bk-score" id="bk1" style="color:#3c3489">0/4</div><div class="bk-label">🧠 Логика</div></div>
+          <div class="bk-card"><div class="bk-score" id="bk2" style="color:#0f6e56">0/4</div><div class="bk-label">⚙️ Алгоритм</div></div>
+          <div class="bk-card"><div class="bk-score" id="bk3" style="color:#633806">0/4</div><div class="bk-label">🐍 Python</div></div>
+        </div>
+      </div>
+      <div class="path-section">
+        <div class="path-title">ҰСЫНЫЛАТЫН ОҚУ ЖОЛЫ</div>
+        <div id="pathItems"></div>
+      </div>
+      <button class="btn-restart" onclick="restartQuiz()">↺ Қайта өту</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {cat:'logic',catLabel:'ЛОГИКА',catBadge:'🧠 Логикалық ойлау',catClass:'cat-logic',
+   q:'Бір қорапта 12 шарик бар. Оның жартысы қызыл, қалғандарының жартысы көк, ал қалғандары жасыл. Жасыл шариктер неше?',
+   opts:['2','3','4','6'],ans:1,exp:'12 ÷ 2 = 6 қызыл. Қалған 6 ÷ 2 = 3 көк. Жасыл: 6 − 3 = 3.'},
+  {cat:'logic',catLabel:'ЛОГИКА',catBadge:'🧠 Логикалық ойлау',catClass:'cat-logic',
+   q:'A > B және B > C болса, келесі тұжырымдардың қайсысы әрқашан дұрыс?',
+   opts:['C > A','A > C','A = C','B = C'],ans:1,exp:'Транзитивтілік қасиеті: A > B > C болса, онда A > C.'},
+  {cat:'logic',catLabel:'ЛОГИКА',catBadge:'🧠 Логикалық ойлау',catClass:'cat-logic',
+   q:'Паттернді жалғастыр: 2, 4, 8, 16, ...',
+   opts:['24','28','32','36'],ans:2,exp:'Әр сан алдыңғысынан 2 есе үлкен: 16 × 2 = 32.'},
+  {cat:'logic',catLabel:'ЛОГИКА',catBadge:'🧠 Логикалық ойлау',catClass:'cat-logic',
+   q:'Егер "TRUE AND FALSE" = FALSE болса, "TRUE OR FALSE" неге тең?',
+   opts:['TRUE','FALSE','NULL','ERROR'],ans:0,exp:'OR операторы: кем дегенде бір операнд TRUE болса, нәтиже TRUE.'},
+  {cat:'algo',catLabel:'АЛГОРИТМ',catBadge:'⚙️ Алгоритмдер',catClass:'cat-algo',
+   q:'Бабл-сорт алгоритмінің ең нашар жағдайдағы уақыттық күрделілігі қандай?',
+   opts:['O(n)','O(n log n)','O(n²)','O(1)'],ans:2,exp:'Bubble sort барлық жұптарды салыстырады: O(n²) — ең нашар жағдай.'},
+  {cat:'algo',catLabel:'АЛГОРИТМ',catBadge:'⚙️ Алгоритмдер',catClass:'cat-algo',
+   q:'[3, 1, 4, 1, 5, 9, 2, 6] массивінен бинарлы іздеу пайдаланып 5 санын табуға болады ма?',
+   opts:['Иә, бірден','Жоқ, алдымен сорттау керек','Иә, бірақ баяу','Жұмыс істемейді'],ans:1,exp:'Бинарлы іздеу тек СОРТТЕЛГЕН массивте жұмыс істейді.'},
+  {cat:'algo',catLabel:'АЛГОРИТМ',catBadge:'⚙️ Алгоритмдер',catClass:'cat-algo',
+   q:'Рекурсивті функция қашан тоқтайды?',
+   opts:['Функция өзін шақырғанда','Базалық жағдай орындалғанда','Стек толғанда','Ешқашан тоқтамайды'],ans:1,exp:'Рекурсия базалық жағдайға жеткенде тоқтайды.'},
+  {cat:'algo',catLabel:'АЛГОРИТМ',catBadge:'⚙️ Алгоритмдер',catClass:'cat-algo',
+   q:'Стек (Stack) деректер құрылымы қандай принципте жұмыс істейді?',
+   opts:['FIFO','LIFO','FILO','LILO'],ans:1,exp:'Stack — LIFO (Last In, First Out): соңғы қосылған бірінші шығады.'},
+  {cat:'python',catLabel:'PYTHON',catBadge:'🐍 Python негіздері',catClass:'cat-python',
+   q:'Python кодының нәтижесі қандай болады?',
+   code:'x = [1, 2, 3]\nprint(x[-1])',
+   opts:['1','2','3','-1'],ans:2,exp:'Python-да x[-1] — тізімнің соңғы элементін береді, яғни 3.'},
+  {cat:'python',catLabel:'PYTHON',catBadge:'🐍 Python негіздері',catClass:'cat-python',
+   q:'Келесі Python функциясы қандай мән қайтарады?',
+   code:'def f(n):\n    if n == 0: return 1\n    return n * f(n-1)\nprint(f(3))',
+   opts:['5','6','3','Қате шығады'],ans:1,exp:'f(3) = 3 × 2 × 1 × 1 = 6. Бұл факториал функциясы.'},
+  {cat:'python',catLabel:'PYTHON',catBadge:'🐍 Python негіздері',catClass:'cat-python',
+   q:'1–10 аралығындағы жұп сандарды алу үшін қай код дұрыс?',
+   code:'',
+   opts:['[x for x in range(10) if x%2==0]','[x for x in range(1,11) if x%2==0]','[x if x%2==0 for x in range(10)]','(x for x in range(10) if x%2==0)'],ans:1,exp:'range(1,11) — 1-ден 10-ға дейін. Дұрыс: [2,4,6,8,10].'},
+  {cat:'python',catLabel:'PYTHON',catBadge:'🐍 Python негіздері',catClass:'cat-python',
+   q:'Python dictionary-ден жоқ кілтті алуға тырысқанда не болады?',
+   code:"d = {'a': 1}\nprint(d['b'])",
+   opts:['None қайтарады','0 қайтарады','KeyError шығады','False қайтарады'],ans:2,exp:"d['b'] — жоқ кілт, сондықтан KeyError: 'b' қатесі шығады."},
+];
+
+let currentQ=0,score=0,answered=false;
+let catScores={logic:0,algo:0,python:0},catTotals={logic:0,algo:0,python:0};
+let timerSec=0,timerInterval,userName='';
+
+function showNameScreen(){showScreen('screen-name');}
+function startQuiz(){
+  userName=document.getElementById('nameInput').value.trim()||'Оқушы';
+  currentQ=0;score=0;answered=false;
+  catScores={logic:0,algo:0,python:0};catTotals={logic:0,algo:0,python:0};
+  timerSec=0;clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    timerSec++;
+    const m=String(Math.floor(timerSec/60)).padStart(2,'0');
+    const s=String(timerSec%60).padStart(2,'0');
+    const el=document.getElementById('timerDisplay');
+    if(el) el.textContent=m+':'+s;
+  },1000);
+  showScreen('screen-quiz');renderQuestion();
+}
+function renderQuestion(){
+  const q=questions[currentQ];answered=false;
+  document.getElementById('catLabel').textContent=q.catLabel;
+  document.getElementById('qCounter').textContent=(currentQ+1)+' / '+questions.length;
+  document.getElementById('progressFill').style.width=((currentQ+1)/questions.length*100)+'%';
+  const badge=document.getElementById('categoryBadge');
+  badge.textContent=q.catBadge;badge.className='category-badge '+q.catClass;
+  document.getElementById('questionText').textContent=q.q;
+  const cb=document.getElementById('codeBlock');
+  if(q.code){cb.style.display='block';cb.textContent=q.code;}else{cb.style.display='none';}
+  const opts=document.getElementById('optionsContainer');opts.innerHTML='';
+  ['A','B','C','D'].forEach((letter,i)=>{
+    const btn=document.createElement('button');btn.className='option';
+    btn.innerHTML='<span class="option-letter">'+letter+'</span><span>'+q.opts[i]+'</span>';
+    btn.onclick=()=>selectAnswer(i);opts.appendChild(btn);
+  });
+  const fb=document.getElementById('feedbackBox');fb.className='feedback-box';fb.textContent='';
+  document.getElementById('btnNext').className='btn-next';
+}
+function selectAnswer(idx){
+  if(answered)return;answered=true;
+  const q=questions[currentQ];catTotals[q.cat]++;
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  const fb=document.getElementById('feedbackBox');
+  if(idx===q.ans){
+    score++;catScores[q.cat]++;
+    opts[idx].classList.add('correct');
+    fb.className='feedback-box correct-fb show';
+    fb.textContent='✓ Дұрыс! '+q.exp;
+  } else {
+    opts[idx].classList.add('wrong');opts[q.ans].classList.add('correct');
+    fb.className='feedback-box wrong-fb show';
+    fb.textContent='✗ Қате. '+q.exp;
+  }
+  const btn=document.getElementById('btnNext');btn.className='btn-next show';
+  btn.textContent=currentQ<questions.length-1?'Келесі сұрақ →':'Нәтижені көру →';
+}
+function nextQuestion(){currentQ++;if(currentQ>=questions.length){showResult();return;}renderQuestion();}
+function showResult(){
+  clearInterval(timerInterval);showScreen('screen-result');
+  const pct=Math.round(score/questions.length*100);
+  document.getElementById('scoreNum').textContent=pct+'%';
+  const arc=Math.round(364*pct/100);
+  document.getElementById('scoreArc').setAttribute('stroke-dasharray',arc+' '+(364-arc));
+  document.getElementById('bk1').textContent=catScores.logic+'/'+catTotals.logic;
+  document.getElementById('bk2').textContent=catScores.algo+'/'+catTotals.algo;
+  document.getElementById('bk3').textContent=catScores.python+'/'+catTotals.python;
+  let title,desc,badge,bClass,paths;
+  if(pct<35){
+    title=userName+', алға қарай жол ашық!';
+    desc='Сенде информатика негіздерін нығайтуға керемет мүмкіндік бар. Қадамдап жүрсең — тез жетерсің.';
+    badge='🌱 Бастаушы деңгей';bClass='level-beginner';
+    paths=[{i:'📚',c:'#fdf2f2',n:'Khan Academy',d:'Python және алгоритм негіздерінен бастау'},
+           {i:'🎮',c:'#eeedfe',n:'Scratch / Blockly',d:'Визуалды программалау арқылы логиканы үйрен'},
+           {i:'📝',c:'#faeeda',n:'Google Forms тест',d:'Апта сайын деңгейіңді тексер'}];
+  } else if(pct<60){
+    title=userName+', жақсы бастама!';
+    desc='Негіздерді білесің, енді тереңдете түсу керек. Алгоритмдер мен Python тәжірибесін арттыр.';
+    badge='⚡ Орташа деңгей';bClass='level-medium';
+    paths=[{i:'🐍',c:'#e1f5ee',n:'Replit + Python',d:'Нақты жобалар жасап тәжірибе жина'},
+           {i:'📖',c:'#eeedfe',n:'Coursera DSA курсы',d:'Деректер құрылымын жүйелі үйрен'},
+           {i:'🏅',c:'#faeeda',n:'Quizizz деңгейлік тест',d:'Өз прогресіңді бақыла'}];
+  } else if(pct<85){
+    title=userName+', керемет нәтиже!';
+    desc='Алгоритмдік ойлауың күшті. Енді LeetCode есептерімен практика жаса, олимпиадаға дайындала бастай алассың.';
+    badge='🚀 Жоғары деңгей';bClass='level-advanced';
+    paths=[{i:'💻',c:'#e1f5ee',n:'LeetCode Easy',d:'Алгоритмдік есептер шеш'},
+           {i:'🎯',c:'#eeedfe',n:'НОИ дайындық',d:'Ұлттық олимпиадаға дайындық курсы'},
+           {i:'🐙',c:'#faeeda',n:'GitHub жоба',d:'Өз Python жобаңды жариялап қой'}];
+  } else {
+    title=userName+', сен дарынды!';
+    desc='Деңгейің өте жоғары! Олимпиадалық бағдарламалауға тікелей кіруге дайынсың.';
+    badge='🏆 Эксперт деңгей';bClass='level-expert';
+    paths=[{i:'🥇',c:'#eeedfe',n:'Codeforces',d:'Олимпиадалық бағдарламалау платформасы'},
+           {i:'🔬',c:'#e1f5ee',n:'Алгоритм анализі',d:'O(n) күрделілік, динамикалық программалау'},
+           {i:'🤝',c:'#faeeda',n:'Mentorship',d:'Үлкен оқушыларға тьютор бол'}];
+  }
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultDesc').textContent=desc;
+  const lb=document.getElementById('levelBadge');lb.textContent=badge;lb.className='level-badge '+bClass;
+  document.getElementById('pathItems').innerHTML=paths.map(p=>`<div class="path-item">
+    <div class="path-icon" style="background:${p.c}">${p.i}</div>
+    <div class="path-info"><div class="path-name">${p.n}</div><div class="path-desc">${p.d}</div></div>
+  </div>`).join('');
+}
+function restartQuiz(){showScreen('screen-welcome');}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+</script>
